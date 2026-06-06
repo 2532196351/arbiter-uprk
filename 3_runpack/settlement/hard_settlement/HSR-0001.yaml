@@ -1,0 +1,38 @@
+# HSR-0001 —— 预注册（待填真实任务）
+# 铁律见同目录 README.md。四样事前钉死项 + preregistered_at 必须在任务开跑前填死，事后不可改。
+# 需要你提供：一个真实、可逆、14–30 天内能外部结算的中赌注任务（L2–L3）。
+
+HardSettlementRun:
+  run_id:            HSR-0001
+  preregistered_at:  <开跑前时间戳，建议用 git commit 锁定>
+  status:            DRAFT   # DRAFT -> REGISTERED(锁定后) -> SETTLED
+  task:              <一个真实、可逆、14–30 天内能外部结算的中赌注任务>
+  primary_endpoint:  "相同人时预算下，Kernel 轨的 next-step 决策质量是否优于 baseline 轨"
+
+  # —— 事前钉死的四样，缺一不可（REGISTERED 后冻结）——
+  fixed_next_step_decision:  <最终要做的那一步，写死>
+  top3_load_bearing_claims:
+    - { id: "★1", text: "<...>", epistemic_status: "<判断/数据/...>", V: "<V0..V5>" }
+    - { id: "★2", text: "<...>", epistemic_status: "<...>",         V: "<...>" }
+    - { id: "★3", text: "<...>", epistemic_status: "<...>",         V: "<...>" }
+  reality_contract:
+    observable:      <一个客观、可被第三方测量的量>
+    baseline:        <当前常规做法的实测值>
+    threshold_pass:  <通过阈值>
+    threshold_fail:  <失败阈值>
+    sampling:        <N 条 / 覆盖典型与边界 / 采集窗口>
+  resolve_by:        <到期日 YYYY-MM-DD（开跑后 14–30 天）>
+
+  # —— 双轨（同人时预算）——
+  tracks:
+    baseline:  "不用 ARBITER-UPRK，只用今天的常规做法"
+    kernel:    "严格按 v1.0 跑，期间不得临时加件"
+    human_time_budget_minutes: <两轨相同的人类分钟上限>
+
+  # —— 到期只看这四个量，不多看（SETTLED 时回填）——
+  settlement_metrics:
+    action_changed:        <Kernel 轨是否改了行动? yes/no + 具体>
+    errors_caught:         <是否抓到 baseline 会漏的错? 列出>
+    total_human_minutes:   { baseline: <>, kernel: <> }
+    lay_review_minutes:    { baseline: <>, kernel: <> }
+  verdict:           pending   # kernel_better | no_difference | baseline_better

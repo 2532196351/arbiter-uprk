@@ -1,0 +1,2 @@
+claim_id,forecast_p,resolve_by,stakes,outcome,brier,log_score,bucket,settled,calibration_debt
+GOLD-1H-001,0.42,2026-06-06T02:02,low,0,0.1764,0.5447,0.4-0.6,yes,0

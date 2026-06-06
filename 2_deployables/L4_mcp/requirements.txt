@@ -1,0 +1,2 @@
+# 仅 server.py 需要此依赖；core.py 与 test_smoke.py 不依赖它。
+mcp>=1.2.0

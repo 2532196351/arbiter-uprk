@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "arbiter-uprk",
+  "version": "1.0.3",
+  "description": "通用项目推理内核：让 AI 为不懂该领域的委托人推进项目，并把每一步降到外行能抽查的颗粒度。含 4 个 skill——核心协议（分诊·三轴标签·类型检查·出口硬闸·最佳估计引擎·现实合约）＋ Hard Settlement（现实结算）＋ 校准打分（Brier/对数分）＋ 反膨胀治理（Sunset/closure_check）——并捆绑 7 个 MCP 计算工具（typecheck/exit_ticket/calibration_settle/calibration_scan/reliability/sunset_scan/closure_check）。Auditable project-reasoning protocol; rigor a layperson can verify.",
+  "author": {
+    "name": "Kobe"
+  },
+  "license": "MIT",
+  "keywords": [
+    "project-reasoning",
+    "auditable",
+    "anti-hallucination",
+    "calibration",
+    "decision",
+    "reality-contract",
+    "hard-settlement",
+    "外行可核查",
+    "降错"
+  ]
+}

@@ -1,0 +1,34 @@
+# HSR-EXAMPLE —— 示例 · 非真实结论（仅示范填法，不要据此行动）
+# 主题借用一个"中赌注、可逆、两周可结算"的技术决策，演示四样钉死项怎么写。
+
+HardSettlementRun:
+  run_id:            HSR-EXAMPLE
+  preregistered_at:  2026-06-05T10:00:00+08:00   # 早于任务开跑
+  status:            REGISTERED
+  task:              "为现有数据导出脚本选定缓存层方案：自建内存缓存 vs 引入现成 KV 组件。两周内在预发环境可结算、可回滚。"
+  primary_endpoint:  "相同人时预算下，Kernel 轨的 next-step 决策质量是否优于 baseline 轨"
+
+  fixed_next_step_decision:  "先在预发只接入 KV 组件做只读旁路，灰度 10% 流量两周；不改写主路径。"
+  top3_load_bearing_claims:
+    - { id: "★1", text: "导出延迟瓶颈在重复查询而非序列化", epistemic_status: "判断", V: "V2" }
+    - { id: "★2", text: "现成 KV 组件的运维成本低于自建", epistemic_status: "检索", V: "V1" }
+    - { id: "★3", text: "10% 灰度足以暴露缓存一致性问题",     epistemic_status: "假设", V: "V1" }
+  reality_contract:
+    observable:      "导出接口 P95 延迟(ms) 与缓存不一致告警数"
+    baseline:        "当前 P95 = 820ms，不一致告警 = 0（无缓存）"
+    threshold_pass:  "P95 下降 ≥30% 且不一致告警 = 0"
+    threshold_fail:  "P95 下降 <10% 或出现任何数据不一致告警"
+    sampling:        "灰度期全量采集，按日聚合，覆盖工作日高峰与周末低谷，窗口 14 天"
+  resolve_by:        2026-06-19
+
+  tracks:
+    baseline:  "不用 Kernel：凭经验直接拍方案、写设计文档"
+    kernel:    "按 v1.0 跑：分诊 L3 → 三轴标注 → 红队 → Reality Contract → Exit Ticket"
+    human_time_budget_minutes: 240   # 两轨各 4 小时
+
+  settlement_metrics:
+    action_changed:        "<到期填：Kernel 轨是否把'直接全量上线'改成了'只读旁路灰度'?>"
+    errors_caught:         "<到期填：是否抓到 baseline 漏掉的缓存一致性风险?>"
+    total_human_minutes:   { baseline: "<>", kernel: "<>" }
+    lay_review_minutes:    { baseline: "<>", kernel: "<>" }
+  verdict:           pending
